@@ -1,0 +1,21 @@
+carrier_id,name,type,fleet_size,years_experience,certifications,home_region,insurance_coverage_lakhs
+CR001,BlueFreight Logistics,FTL,320,18,"ISO 9001,GDP",North,100
+CR002,SwiftHaul Transport,FTL,185,12,ISO 9001,North,500
+CR003,GreenLine Carriers,LTL,95,8,ISO 14001,South,200
+CR004,Apex Road Freight,FTL,410,22,"ISO 9001,AEO",West,200
+CR005,NovaTrans India,Express,60,5,None,North,50
+CR006,Pinnacle Movers,FTL,250,15,"ISO 9001,GDP",South,50
+CR007,RoadStar Express,Express,130,10,ISO 9001,East,50
+CR008,TruckNation Pvt Ltd,FTL,500,25,"ISO 9001,ISO 14001,AEO",North,500
+CR009,QuickShip Logistics,LTL,70,6,None,West,200
+CR010,SteadyHaul Freight,FTL,290,20,"ISO 9001,GDP",South,200
+CR011,MetroLink Transport,LTL,110,9,ISO 9001,East,50
+CR012,Continental Carriers,FTL,380,17,"ISO 9001,AEO",West,500
+CR013,FastTrack Movers,Express,45,3,None,North,200
+CR014,ShieldFreight Corp,FTL,200,14,"ISO 9001,GDP,ISO 14001",South,100
+CR015,EagleHaul Logistics,FTL,340,19,ISO 9001,East,50
+CR016,PrimeCargo Solutions,LTL,85,7,ISO 14001,West,50
+CR017,VelocityFreight,Express,55,4,None,North,100
+CR018,OmniTruck Services,FTL,270,16,"ISO 9001,GDP",South,100
+CR019,CargoWave Transport,LTL,100,11,ISO 9001,East,100
+CR020,TitanRoad Logistics,FTL,450,23,"ISO 9001,AEO,GDP",West,100

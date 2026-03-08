@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrier Selection Agent — AI-Powered Procurement Co-Pilot</title>
+    <meta name="description" content="AI-powered carrier selection and procurement optimization agent for logistics. Evaluate, rank, and allocate carriers intelligently.">
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Initializing Carrier Intelligence...</div>
+</div>
+
+<!-- App -->
+<div id="app">
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="logo">
+                <div class="logo-icon">🚛</div>
+                <div class="logo-text">Carrier<span>IQ</span></div>
+            </div>
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="dashboard">
+                    <span class="tab-icon">📊</span> Dashboard
+                </button>
+                <button class="nav-tab" data-tab="rankings">
+                    <span class="tab-icon">🏆</span> Lane Rankings
+                </button>
+                <button class="nav-tab" data-tab="simulator">
+                    <span class="tab-icon">⚙️</span> Award Simulator
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ═════ Dashboard Tab ═════ -->
+        <section id="tab-dashboard" class="tab-panel active">
+            <div class="section-header">
+                <h1 class="section-title">Procurement Intelligence Dashboard</h1>
+                <p class="section-subtitle">AI-powered carrier evaluation & procurement optimization</p>
+            </div>
+
+            <!-- KPIs -->
+            <div id="kpi-container" class="kpi-grid"></div>
+
+            <!-- Charts Row -->
+            <div class="charts-grid">
+                <div class="glass-card">
+                    <div class="card-title"><span class="icon">🎯</span> Carrier Tier Distribution</div>
+                    <div class="chart-container"><canvas id="chart-tiers"></canvas></div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-title"><span class="icon">📈</span> Score Distribution</div>
+                    <div class="chart-container"><canvas id="chart-scores"></canvas></div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="glass-card">
+                    <div class="card-title"><span class="icon">📉</span> Monthly Performance Trend</div>
+                    <div class="chart-container"><canvas id="chart-trend"></canvas></div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-title"><span class="icon">🚛</span> Fleet Type Distribution</div>
+                    <div class="chart-container"><canvas id="chart-types"></canvas></div>
+                </div>
+            </div>
+
+            <!-- Top Carriers Table -->
+            <div class="glass-card">
+                <div class="card-title"><span class="icon">🏅</span> Top Performing Carriers</div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Carrier</th>
+                            <th>Score</th>
+                            <th>On-Time</th>
+                            <th>Cost/kg</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="top-carriers-body"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ═════ Lane Rankings Tab ═════ -->
+        <section id="tab-rankings" class="tab-panel">
+            <div class="section-header">
+                <h1 class="section-title">Lane-Level Carrier Rankings</h1>
+                <p class="section-subtitle">Select a lane to see ranked carriers with AI-powered scoring</p>
+            </div>
+
+            <div class="lane-selector">
+                <select id="lane-select" class="lane-dropdown">
+                    <option value="">Loading lanes...</option>
+                </select>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 380px; gap:20px;">
+                <div id="ranking-results">
+                    <div class="empty-state">
+                        <div class="icon">🏆</div>
+                        <h3>Select a lane to see rankings</h3>
+                    </div>
+                </div>
+                <div id="ranking-radar" class="glass-card" style="display:none;position:sticky;top:88px;height:380px;">
+                    <div class="card-title"><span class="icon">📊</span> Top 3 Comparison</div>
+                    <div class="chart-container" style="height:300px"><canvas id="chart-ranking-radar"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═════ Award Simulator Tab ═════ -->
+        <section id="tab-simulator" class="tab-panel">
+            <div class="section-header">
+                <h1 class="section-title">Award Recommendation Simulator</h1>
+                <p class="section-subtitle">Adjust scoring weights to explore optimal carrier allocation strategies</p>
+            </div>
+
+            <div class="simulator-layout">
+                <!-- Controls Panel -->
+                <div class="weight-controls glass-card">
+                    <div class="card-title"><span class="icon">🎛️</span> Scoring Weights</div>
+
+                    <div class="weight-slider">
+                        <label>💰 Cost <span id="w-cost-val">25%</span></label>
+                        <input type="range" id="w-cost" min="0" max="50" value="25">
+                    </div>
+                    <div class="weight-slider">
+                        <label>🎯 Reliability <span id="w-reliability-val">30%</span></label>
+                        <input type="range" id="w-reliability" min="0" max="50" value="30">
+                    </div>
+                    <div class="weight-slider">
+                        <label>⚡ Performance <span id="w-performance-val">20%</span></label>
+                        <input type="range" id="w-performance" min="0" max="50" value="20">
+                    </div>
+                    <div class="weight-slider">
+                        <label>🏢 Experience <span id="w-experience-val">10%</span></label>
+                        <input type="range" id="w-experience" min="0" max="50" value="10">
+                    </div>
+                    <div class="weight-slider">
+                        <label>✅ Compliance <span id="w-compliance-val">15%</span></label>
+                        <input type="range" id="w-compliance" min="0" max="50" value="15">
+                    </div>
+
+                    <button class="btn btn-primary btn-block" onclick="runSimulation()" style="margin-top:16px">
+                        🔄 Run Simulation
+                    </button>
+                </div>
+
+                <!-- Results Panel -->
+                <div id="simulator-results">
+                    <div class="empty-state">
+                        <div class="icon">⚙️</div>
+                        <h3>Adjust weights and run simulation</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ═════ Agent Chat Panel ═════ -->
+<div class="agent-panel">
+    <button id="agent-toggle" class="agent-toggle" title="Ask the AI Agent">🤖</button>
+
+    <div id="chat-window" class="chat-window">
+        <div class="chat-header">
+            <h3><span class="status-dot"></span> CarrierIQ Agent</h3>
+            <button id="chat-close" class="chat-close">✕</button>
+        </div>
+
+        <div class="quick-asks">
+            <button class="quick-ask-btn" data-q="Show me a summary">📊 Summary</button>
+            <button class="quick-ask-btn" data-q="Who is the best carrier for Mumbai to Delhi?">🏆 Best Carrier</button>
+            <button class="quick-ask-btn" data-q="Which carriers are risky?">⚠️ Risky</button>
+            <button class="quick-ask-btn" data-q="Most reliable carriers?">🎯 Reliable</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+            <div class="chat-msg bot">
+                👋 Hi! I'm the <strong>CarrierIQ Agent</strong>. Ask me anything about carriers, lanes, scores, or procurement decisions.
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Ask about carriers, costs, risks...">
+            <button id="chat-send" class="chat-send">➤</button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/app.js"></script>
+
+</body>
+</html>

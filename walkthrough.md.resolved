@@ -1,0 +1,133 @@
+# Carrier Selection Agent — Hackathon Delivery
+
+I've successfully built the **Carrier Selection Agent** as requested in the problem statement, incorporating the refined scope (3 core modules + LLM Agent Layer + 3 Dashboard Tabs). It is a production-grade prototype ready for demo.
+
+## Overview of Deliverables
+
+- **Working Prototype:** A full-stack web app (FastAPI + Vanilla JS/HTML/CSS) running at `http://localhost:8000`
+- **Source Code:** Available in `c:\Users\Krish\SynologyDrive\SEM 10\Lorri\carrier-selection-agent`
+- **Synthetic Dataset:** Auto-generated realistic logistics data (20 carriers, 25 lanes, 5000+ shipments, 100+ bids)
+- **Agentic Layer:** Natural language Q&A agent over carrier data
+- **Architecture & User Flow Diagrams:** Detailed below
+
+---
+
+## 📸 Dashboard Prototype Screenshots
+
+### 1. Procurement Intelligence Dashboard
+The main view provides key performance indicators (KPIs), tier distributions, monthly performance trends, and a leaderboard of top carriers.
+![Dashboard Overview](file:///C:/Users/Krish/.gemini/antigravity/brain/c5084fe8-c7fd-4f1a-8714-130304e827a1/dashboard_screen_1772811689556.png)
+
+### 2. Lane-Level Rankings
+A deep dive into specific lanes (e.g., *Mumbai → Delhi*). Carriers are ranked using the multi-criteria scoring engine. Includes a radar chart for comparing the top 3 carriers across 5 dimensions (Cost, Reliability, Performance, Experience, Compliance).
+![Lane Rankings](file:///C:/Users/Krish/.gemini/antigravity/brain/c5084fe8-c7fd-4f1a-8714-130304e827a1/lane_rankings_screen_1772811713880.png)
+
+### 3. Award Simulator (Recommender) & AI Chat Agent
+The simulator allows procurement teams to adjust weights and instantly see optimized carrier allocations and cost savings. The **CarrierIQ Agent** provides natural language explanations of carrier scores and answers questions like "Who is the best carrier for Mumbai to Delhi?"
+![Award Simulator & AI Agent](file:///C:/Users/Krish/.gemini/antigravity/brain/c5084fe8-c7fd-4f1a-8714-130304e827a1/chat_agent_response_screen_1772811779286.png)
+
+---
+
+## 🏗️ Architecture Diagram
+
+```mermaid
+graph TD
+    %% Frontend Layer
+    subgraph Frontend [Web Dashboard - HTML/CSS/JS]
+        UI1[Dashboard View]
+        UI2[Lane Rankings View]
+        UI3[Award Simulator View]
+        AgentUI[Floating Chat Agent]
+        APIClient[API Client fetch]
+        
+        UI1 --- APIClient
+        UI2 --- APIClient
+        UI3 --- APIClient
+        AgentUI --- APIClient
+    end
+
+    %% API Layer
+    subgraph APILayer [FastAPI Server]
+        Router[REST Endpoints]
+    end
+
+    %% Core AI Modules
+    subgraph CoreEngine [Backend AI Engine - Python]
+        Module1(Scoring Engine<br/>Multi-criteria Weights)
+        Module2(Ranking System<br/>Lane-level Sorting)
+        Module3(Recommender<br/>Optimization & Savings)
+        Module4(LLM Agent Layer<br/>NLU Q&A + Explanations)
+    end
+
+    %% Data Layer
+    subgraph Data [Data Layer]
+        DataGen[Synthetic Data Generator]
+        CSV[(CSVs: Carriers, Lanes,<br/>Shipments, Bids)]
+    end
+
+    %% Connections
+    APIClient <-->|HTTP JSON| Router
+    Router <--> Module1
+    Router <--> Module2
+    Router <--> Module3
+    Router <--> Module4
+    
+    Module1 -.-> CSV
+    Module2 -.-> Module1
+    Module3 -.-> Module1
+    Module4 -.-> Module1
+    Module4 -.-> Module2
+    
+    DataGen -->|Auto-generates| CSV
+
+    classDef modern fill:#1e293b,stroke:#6366f1,stroke-width:2px,color:#f8fafc;
+    classDef data fill:#0f172a,stroke:#10b981,stroke-width:2px,color:#f8fafc;
+    class Frontend,APILayer,CoreEngine modern;
+    class Data data;
+```
+
+---
+
+## 🗺️ User Flow Diagram
+
+```mermaid
+stateDiagram-v2
+    [*] --> Dashboard: User opens App
+    
+    Dashboard --> ViewKPIs: Analyze network health
+    Dashboard --> LaneRankings: Click "Lane Rankings" tab
+    Dashboard --> AwardSimulator: Click "Award Simulator" tab
+    
+    state LaneRankings {
+        [*] --> SelectLane
+        SelectLane --> ViewCarriers: Ranked by AI Score
+        ViewCarriers --> CompareRadarChart: Top 3 Analysis
+    }
+    
+    state AwardSimulator {
+        [*] --> ReviewDefaultAllocation
+        ReviewDefaultAllocation --> AdjustWeights: Move sliders (Cost vs Reliability)
+        AdjustWeights --> RunSimulation
+        RunSimulation --> ViewSavings: See Cost impact & new allocation
+    }
+    
+    Dashboard --> AIChat: Click 🤖 (Available anywhere)
+    LaneRankings --> AIChat: Click 🤖 (Available anywhere)
+    AwardSimulator --> AIChat: Click 🤖 (Available anywhere)
+    
+    state AIChat {
+        [*] --> AskQuestion: Type or use Quick Ask
+        AskQuestion --> ViewExplanation: Agent explains score or ranks carriers
+    }
+```
+
+---
+
+## 🎯 Demo Story Focus
+
+For your 3-5 minute demo video, I recommend following this exact story arc using the loaded data:
+
+1. **The Problem:** Show the Dashboard. Mention how procurement currently relies on messy Excel sheets. CarrierIQ centralizes this into a single data-driven view.
+2. **The Evaluation:** Switch to the Lane Rankings tab. Pick `Mumbai → Delhi`. Show how *TruckNation Pvt Ltd* is ranked #1. Explain that this score isn't just price — it evaluates reliability (on-time rate) and performance. Show the radar chart comparison.
+3. **The Agentic Layer:** Open the AI Chat (bottom right). Click the quick action "Best Carrier". The agent will explain *why* TruckNation is the best in natural English (replacing complex SHAP values with easily understood LLM-style reasoning).
+4. **The Value (ROI):** Go to the Award Simulator. Show the current allocation saving 6.8%. Then, adjust the sliders — drop "Cost" to 10% and crank "Reliability" to 50%, then click **Run Simulation**. Show how the allocation dynamically shifts to safer carriers while recalculating the new cost delta. Ensure the judges see this instant optimization.
